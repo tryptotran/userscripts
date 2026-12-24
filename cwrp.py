@@ -71,7 +71,8 @@ def record(name):
         for chunk in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(chunk)
     after = path.stat()
-    if before != after or before.st_mtime_ns != after.st_mtime_ns:
+    fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    if any(getattr(before, k) != getattr(after, k) for k in fields):
         raise ValueError('file changed during hashing')
     return dict(size=after.st_size, sha256=digest.hexdigest())
 
