@@ -9,3 +9,7 @@
 - On startup failure record the environment and exact error, avoid repeated retries, verify independent checkpoints and seek data-preserving recovery first. These instructions grant no additional write, publication or deployment permissions.
 
 Keep original script sources and any required build instructions. Exclude browser profiles, credentials and private test data from checkpoints.
+
+### Running CWRP-02
+
+From the repository root, use `python3 -B cwrp.py health` for local capacity and `python3 -B cwrp.py selftest` for boundary tests. Before heavy work, run `python3 -B cwrp.py guard --peak-mib M --peak-files N --target DIR` with the estimated additional peak and existing output directory. Repeat --target for other volumes. Stop heavy work on nonzero exit, investigate unknowns, reclaim only authorized outputs or reduce demand, then recheck. The guard blocks projected usage from 75% and above. It does not limit read-only checks or preservation. Use `python3 -B cwrp.py --help` for explicit-file manifest and restore verification. Keep manifests private and separate from the restored copy. Never include credentials.
